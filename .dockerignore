@@ -1,0 +1,19 @@
+# Version control
+.git
+.gitignore
+
+# Local data directories (each container uses its own volume)
+data/
+*/data/
+
+# Test artifacts
+**/*_test.go
+**/*.test
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

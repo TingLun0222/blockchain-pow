@@ -1,0 +1,20 @@
+# Build output
+/bin/
+*.exe
+
+# Node data directories (LevelDB files)
+/data/
+data*/
+node*/data/
+
+# Go test cache
+*.test
+*.out
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

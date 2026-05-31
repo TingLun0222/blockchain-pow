@@ -1,0 +1,105 @@
+networks:
+  eth-net:
+    driver: bridge
+
+volumes:
+  miner-data:
+  full1-data:
+  full2-data:
+  light-data:
+
+services:
+  miner:
+    build:
+      context: .
+      args:
+        NODE_TYPE: miner
+    container_name: eth-miner
+    environment:
+      NODE_TYPE: miner
+      P2P_PORT: "30303"
+      RPC_PORT: "8545"
+      DATA_DIR: /data
+      DIFFICULTY: "4"
+    ports:
+      - "8545:8545"
+      - "30303:30303"
+    volumes:
+      - miner-data:/data
+    networks:
+      - eth-net
+    restart: unless-stopped
+
+  full_node_1:
+    build:
+      context: .
+      args:
+        NODE_TYPE: fullnode
+    image: eth-pow-fullnode
+    container_name: eth-full1
+    environment:
+      NODE_TYPE: fullnode
+      P2P_PORT: "30303"
+      RPC_PORT: "8545"
+      DATA_DIR: /data
+      BOOT_PEERS: "miner:30303"
+      DIFFICULTY: "4"
+    ports:
+      - "8546:8545"
+      - "30304:30303"
+    volumes:
+      - full1-data:/data
+    networks:
+      - eth-net
+    depends_on:
+      - miner
+    restart: unless-stopped
+
+  full_node_2:
+    build:
+      context: .
+      args:
+        NODE_TYPE: fullnode
+    image: eth-pow-fullnode
+    container_name: eth-full2
+    environment:
+      NODE_TYPE: fullnode
+      P2P_PORT: "30303"
+      RPC_PORT: "8545"
+      DATA_DIR: /data
+      BOOT_PEERS: "miner:30303"
+      DIFFICULTY: "4"
+    ports:
+      - "8547:8545"
+      - "30305:30303"
+    volumes:
+      - full2-data:/data
+    networks:
+      - eth-net
+    depends_on:
+      - miner
+    restart: unless-stopped
+
+  light_node:
+    build:
+      context: .
+      args:
+        NODE_TYPE: lightnode
+    container_name: eth-light
+    environment:
+      NODE_TYPE: lightnode
+      P2P_PORT: "30303"
+      RPC_PORT: "8545"
+      DATA_DIR: /data
+      BOOT_PEERS: "miner:30303"
+      DIFFICULTY: "4"
+    ports:
+      - "8548:8545"
+      - "30306:30303"
+    volumes:
+      - light-data:/data
+    networks:
+      - eth-net
+    depends_on:
+      - miner
+    restart: unless-stopped
